@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aramestan · آرامستان</title>
+<meta name="description" content="Explore the burial cities of notable Iranians who died abroad, 1726–2026.">
+<style>
+@font-face{font-family:Vazir;src:url(assets/vazir.woff2)}
+*{box-sizing:border-box}body{margin:0;background:#faf7ef;color:#173c39;font:15px Arial,Vazir,sans-serif;--line:#deded2;--g:#aa6932}button,input,select{font:inherit;color:inherit;cursor:pointer;background:none;border:0}button:hover,a:hover{color:var(--g)}:focus-visible{outline:3px solid #d99047}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:78px;border-bottom:1px solid var(--line);padding:0 3vw}b,h1,h2,.name{font:normal 30px Georgia,Vazir,serif}b{letter-spacing:-1px}nav button{font-weight:bold;font-size:14px}#lang{border:1px solid #b1b8aa;border-radius:22px;padding:5px 16px}
+main{display:grid;grid-template-columns:clamp(355px,32vw,475px) 1fr;height:calc(100dvh - 78px)}
+aside{display:flex;flex-direction:column;min-height:0}section{padding:30px 7% 15px}
+small{font-size:11px;font-weight:bold;letter-spacing:1.6px;text-transform:uppercase;color:var(--g)}h1{font-size:clamp(32px,3vw,48px);letter-spacing:-1.4px;margin:12px 0}p{line-height:1.55;color:#506460;margin:10px 0 20px}
+input,select{width:100%;border:1px solid #cdd1c6;border-radius:7px;background:#fffdf8;padding:11px;font-size:14px;min-width:0}input{cursor:text;padding-inline-start:40px}label{display:block;position:relative;margin:0 0 10px}label svg{position:absolute;inset-inline-start:13px;top:11px}select{padding:8px 5px}#summary{margin-top:20px;font-size:13px;font-weight:bold}#clear{color:var(--g);text-decoration:underline}
+#list{overflow:auto;flex:1;padding:0 7% 16px;scrollbar-width:thin}article{border-top:1px solid var(--line)}article button{width:100%;text-align:start;padding:17px 0}article button:hover,.open button{color:#a46428}.name{font-size:21px}article span{display:block;color:#546d66;font-size:13px;margin-top:6px;line-height:1.5}em{font-style:normal;font-size:13px;color:#846641}article p{font-size:14px}a{color:#13655b;overflow-wrap:anywhere}
+figure{margin:0;position:relative;overflow:hidden;background:radial-gradient(ellipse at 60% 40%,#214d50,#102f35);color:#fff7dd}
+#map{width:100%;height:100%;cursor:grab;display:block}#map:active{cursor:grabbing}.pin{cursor:pointer}.pin text{font:bold 12px Arial,Vazir;fill:#123939}.pin:hover circle,.pin:focus circle{fill:white}.pin .label{font:15px Georgia,Vazir;paint-order:stroke;stroke:#1d4041;stroke-width:4;fill:#fff6de}
+#controls{position:absolute;bottom:26px;inset-inline-end:23px;background:#faf7ef;color:#143a39;display:grid;border-radius:8px;box-shadow:0 2px 9px #0003}#controls button{font-size:23px;width:42px;height:42px}#controls button+button{border-top:1px solid var(--line)}
+#legend{position:absolute;bottom:28px;inset-inline-start:24px;font-size:13px;text-shadow:0 1px 3px #000;background:#143536cf;padding:9px 13px;border-radius:6px}i{color:#f3be74;margin-inline-end:7px}
+dialog{background:#faf7ef;color:inherit;border:none;width:min(460px,92vw);border-radius:12px;padding:28px}dialog::backdrop{background:#102f35a8}dialog button{float:right;font-size:25px}html[dir=rtl] *{letter-spacing:0;font-family:Vazir,Arial,sans-serif}
+@media(max-width:760px){header{height:58px}b{font-size:24px}nav{gap:4px}main{display:flex;height:auto;flex-direction:column-reverse}figure{height:38svh;min-height:244px}section{padding:18px 5% 10px}#list{padding:0 5%;overflow:visible}h1{margin:5px 0}p{margin:6px 0 12px}#controls{bottom:10px;inset-inline-end:10px}#controls button{width:34px;height:34px}#legend{bottom:10px;inset-inline-start:10px;font-size:11px}.pin .label{font-size:12px}#summary{margin-top:12px}}
+</style>
+<header><div class="row"><svg width="28" height="44" viewBox="0 0 28 44" fill="#226055"><path d="M14 1Q-11 38 14 38Q39 38 14 1"/><path stroke="#e8bd7d" fill="none" d="M14 44V12M6 24L14 32L22 24M9 17L14 22L19 17"/></svg><b id="brand"></b></div><nav><button id="about"></button><button id="lang"></button></nav></header>
+<main><aside><section>
+<small id="range"></small><h1 id="title"></h1><p id="description"></p>
+<label><svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8" cy="8" r="6"/><path d="M13 13L18 18"/></svg><input id="q" type="search"></label>
+<div class="row"><select id="field"></select><select id="period"></select></div>
+<div class="row" id="summary"><div id="count" aria-live="polite"></div><button id="clear"></button></div>
+</section><div id="list"></div></aside>
+<figure><svg id="map" dir="ltr"></svg><div id="legend"></div><div id="controls"><button id="plus">+</button><button id="minus">−</button><button id="home">⌂</button></div></figure></main>
+<dialog><button onclick="this.parentNode.close()" aria-label="Close">×</button><div id="info"></div><a href="https://github.com/ehsanbz/aramestan">GitHub ↗</a></dialog>
+<script src="assets/d3.min.js"></script><script src="assets/topo.min.js"></script><script src="assets/map.js"></script><script src="people.js"></script><script src="app.js"></script></html>
