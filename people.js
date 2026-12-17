@@ -43,8 +43,8 @@ const people=[
  ["Abdullah Ghaderi Azar|عبدالله قادری آذر",1989,2,"European representative of the Democratic Party of Iranian Kurdistan|نمایندهٔ حزب دموکرات کردستان ایران در اروپا","paris","Vienna|وین",pere,viennaReport],
  ["Sadeq Hedayat|صادق هدایت",1951,0,"Novelist and author of The Blind Owl|نویسندهٔ رمان بوف کور","paris","Paris|پاریس","Père Lachaise Cemetery|گورستان پرلاشز","hedayat-sadeq-i"],
  ["Hayedeh|هایده",1990,1,"Singer of Persian classical and popular music|خوانندهٔ موسیقی سنتی و پاپ ایران","la","San Jose, California|سن‌خوزه، کالیفرنیا","Westwood Village Memorial Park|گورستان وست‌وود","hayeda"],
- ["Mohammad Reza Pahlavi|محمدرضا پهلوی",1980,2,"Last shah of Iran|آخرین شاه ایران","cairo","Cairo|قاهره","","chronology-of-iranian-history-part-4"],
- ["Mohammad Ali Jamalzadeh|محمدعلی جمال‌زاده",1997,0,"Pioneer of the modern Persian short story|از پیشگامان داستان کوتاه فارسی","geneva","Geneva|ژنو","","jamalzadeh-i"],
+ ["Mohammad Reza Pahlavi|محمدرضا پهلوی",1980,2,"Last shah of Iran|آخرین شاه ایران","cairo","Cairo|قاهره","Al-Rifai Mosque|مسجد الرفاعی","chronology-of-iranian-history-part-4","https://egymonuments.gov.eg/media/8993/mosque-of-sultan-hasan-en.pdf#page=1"],
+ ["Mohammad Ali Jamalzadeh|محمدعلی جمال‌زاده",1997,0,"Pioneer of the modern Persian short story|از پیشگامان داستان کوتاه فارسی","geneva","Geneva|ژنو","Cimetière du Petit-Saconnex, section 22|گورستان پتی‌ساکونه، قطعهٔ ۲۲","jamalzadeh-i","https://centipedia.org/articles/mohammad-ali-jamalzadeh"],
  ["Ardeshir Mohassess|اردشیر محصص",2008,1,"Satirical artist and illustrator|کاریکاتوریست و تصویرگر","ny","New York|نیویورک","Green-Wood Cemetery, Brooklyn|گورستان گرین‌وود، بروکلین","mohassess-ardeshir"],
  ["Soraya Esfandiary-Bakhtiary|ثریا اسفندیاری بختیاری",2001,2,"Former queen of Iran|ملکهٔ پیشین ایران","munich","Paris|پاریس","Westfriedhof|گورستان غربی مونیخ","https://www.deutsche-biographie.de/118531123.html?language=en"],
  ["Gholamhossein Saedi|غلامحسین ساعدی",1985,0,"Playwright and short story writer|نمایشنامه‌نویس و داستان‌نویس","paris","Paris|پاریس","Père Lachaise Cemetery|گورستان پرلاشز","saedi-gholam-hosayn"],
@@ -55,6 +55,6 @@ const people=[
  ["Ali Shariati|علی شریعتی",1977,2,"Sociologist and religious thinker|جامعه‌شناس و روشنفکر دینی","damascus","England|انگلستان","Near the shrine of Sayyida Zaynab|نزدیک حرم حضرت زینب","https://www.islam.museum/en/person/ali-shariati/"],
  ["Nader Naderpour|نادر نادرپور",2000,0,"Poet and literary critic|شاعر و منتقد ادبی","la","Los Angeles|لس‌آنجلس","Westwood Village Memorial Park|گورستان وست‌وود","naderpour-nader"],
  ["Leila Pahlavi|لیلا پهلوی",2001,2,"Youngest daughter of Iran’s last shah|کوچک‌ترین دختر آخرین شاه ایران","paris","London|لندن","Passy Cemetery|گورستان پاسی","https://farahpahlavi.org/princess-leila-pahlavi/"],
- ["Habib Esfahani|میرزا حبیب اصفهانی",1893,0,"Poet, translator and Persian grammarian|شاعر، مترجم و دستورنویس فارسی","bursa","Bursa|بورسا","","habib-esfahani"],
+ ["Habib Esfahani|میرزا حبیب اصفهانی",1893,0,"Poet, translator and Persian grammarian|شاعر، مترجم و دستورنویس فارسی","bursa","Bursa|بورسا","Iranian cemetery in Çekirge|گورستان ایرانیان در محلهٔ چکیرگه","habib-esfahani","https://dergipark.org.tr/tr/download/article-file/760063#page=9"],
  ["Vahid Behbahani|وحید بهبهانی",1791,3,"Shiʿi jurist. Sources give 1791–92 or 1793–94 for his death.|فقیه شیعه. سال درگذشت او را ۱۷۹۱–۹۲ یا ۱۷۹۳–۹۴ میلادی نوشته‌اند.","karbala","Karbala|کربلا","Near the tomb of Imam Husayn|نزدیک آرامگاه امام حسین","behbahani-aqa-sayyed-mohmmad-baqer"]
 ]

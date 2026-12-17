@@ -45,6 +45,24 @@ function language(){
  $('info').innerHTML='<h2>'+t('About Aramestan|دربارهٔ آرامستان')+'</h2><p>'+t('This selection covers 1726–2026 using present-day borders and Gregorian dates. Each person died outside Iran and was buried abroad. Burial includes interred ashes. The collection is incomplete.|این گزیده بازهٔ ۱۷۲۶ تا ۲۰۲۶ میلادی را بر اساس مرزهای امروزی پوشش می‌دهد. هر فرد بیرون از ایران درگذشته و در خارج از ایران به خاک سپرده شده است. دفن خاکستر نیز در این مجموعه آمده است. فهرست کامل نیست.')+'</p><p>'+t('Markers show cities, not individual graves. Select a number to see the people in that area. Open a name for sources. Suggest corrections via GitHub.|نشان‌ها محل شهر را نشان می‌دهند، نه محل دقیق مزار. برای دیدن افراد یک ناحیه روی عدد بزنید و برای دیدن منابع نام فرد را باز کنید. اصلاحات را در گیت‌هاب پیشنهاد دهید.')+'</p><p>Natural Earth · D3 · Vazirmatn</p>'
  render()
 }
+function burialMap(key,site){
+ const city=cities[key]
+ const en=value=>value.split('|')[0]
+ const places={
+  'Hasanabad, Mazagon':["Aga Khan's Maqbara, Mazgaon"],
+  'Near the shrine of Sayyida Zaynab':['Sayyidah Zaynab Mosque','Nearby shrine|زیارتگاه نزدیک مزار'],
+  'Near the tomb of Imam Husayn':['Imam Hussein Shrine','Nearby shrine|زیارتگاه نزدیک مزار'],
+  'Iranian cemetery in Çekirge':['Çekirge','Burial area|محدودهٔ محل دفن'],
+  'Şehitlik Cemetery, Neukölln':['Türkischer Friedhof am Columbiadamm, Şehitlik'],
+  'Père Lachaise Cemetery, ashes interred':['Père Lachaise Cemetery'],
+  'Cimetière du Petit-Saconnex, section 22':['Cimetière du Petit-Saconnex']
+ }
+ const [place,caption]=places[en(site)]||[en(site)]
+ const label=caption||(site?'Burial site|محل دفن':'Burial city|شهر محل دفن')
+ const query=[place,en(city[2]),en(city[3])].filter(Boolean).join(', ')
+ const url='https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(query)
+ return '<a class="maps" target="_blank" rel="noopener noreferrer" href="'+url+'"><svg width="17" height="19" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 22S2 14 2 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z"/><circle cx="10" cy="9" r="3"/></svg>'+t(label)+' · '+t('Google Maps|گوگل مپس')+' ↗</a>'
+}
 function sources(links){
  return links.map(s=>{
  const url=s.startsWith('https:')?s:'https://www.iranicaonline.org/articles/'+s+'/'
@@ -59,7 +77,7 @@ function render(){
  $('clear').hidden=!(cityKey||subset||query||f||c||active>=0)
  $('list').innerHTML=rows.map(p=>{
  const [name,year,,role,key,death,site,...links]=p,city=cities[key],i=people.indexOf(p),open=i===active
- return '<article class="'+(open?'open':'')+'"><button data-i="'+i+'" aria-expanded="'+open+'"><div class="row"><div class="name">'+t(name)+'</div><em>'+(open?'−':'+')+'</em></div><span>'+t(city[2])+', '+t(city[3])+' · '+(year===1791?'≈ ':'')+num(year)+'</span></button>'+(open?'<strong>'+name.split('|')[+!fa]+'</strong><p>'+t(role)+'<br>'+t('Died in |درگذشت در ')+t(death)+'<br>'+t('Buried in |محل دفن در ')+t(city[2])+(site?' · '+t(site):'')+'</p><p>'+sources(links)+'</p>':'')+'</article>'
+ return '<article class="'+(open?'open':'')+'"><button data-i="'+i+'" aria-expanded="'+open+'"><div class="row"><div class="name">'+t(name)+'</div><em>'+(open?'−':'+')+'</em></div><span>'+t(city[2])+', '+t(city[3])+' · '+(year===1791?'≈ ':'')+num(year)+'</span></button>'+(open?'<strong>'+name.split('|')[+!fa]+'</strong><p>'+t(role)+'<br>'+t('Died in |درگذشت در ')+t(death)+'<br>'+t('Buried in |محل دفن در ')+t(city[2])+(site?' · '+t(site):'')+'</p>'+burialMap(key,site)+'<p>'+sources(links)+'</p>':'')+'</article>'
  }).join('')||'<p>'+t('No matches. Try another name or reset the filters.|نتیجه‌ای یافت نشد. نام دیگری بنویسید یا فیلترها را بازنشانی کنید.')+'</p>'
  pins()
 }
