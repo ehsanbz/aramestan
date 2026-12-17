@@ -58,3 +58,34 @@ const people=[
  ["Habib Esfahani|میرزا حبیب اصفهانی",1893,0,"Poet, translator and Persian grammarian|شاعر، مترجم و دستورنویس فارسی","bursa","Bursa|بورسا","Iranian cemetery in Çekirge|گورستان ایرانیان در محلهٔ چکیرگه","habib-esfahani","https://dergipark.org.tr/tr/download/article-file/760063#page=9"],
  ["Vahid Behbahani|وحید بهبهانی",1791,3,"Shiʿi jurist. Sources give 1791–92 or 1793–94 for his death.|فقیه شیعه. سال درگذشت او را ۱۷۹۱–۹۲ یا ۱۷۹۳–۹۴ میلادی نوشته‌اند.","karbala","Karbala|کربلا","Near the tomb of Imam Husayn|نزدیک آرامگاه امام حسین","behbahani-aqa-sayyed-mohmmad-baqer"]
 ]
+// Coordinates are latitude, longitude. Only pins explicitly identifying the
+// grave or its dedicated tomb building belong here. Never use map viewport centres.
+const commonsGrave=(name,division,site='Père-Lachaise')=>'https://commons.wikimedia.org/wiki/Category:Grave_of_'+name+'_('+site+',_division_'+division+')'
+const div42='Division 42, chemin des Anglais, row 1|قطعهٔ ۴۲، مسیر انگلیسی‌ها، ردیف ۱'
+const div76='Division 76|قطعهٔ ۷۶'
+const graves={
+ 'Bozorg Alavi':{pin:[52.4817754,13.4078965],ref:'https://commons.wikimedia.org/wiki/File:Alavi_Bozorg.jpg'},
+ 'Abbas Maroufi':{pin:[52.5134229,13.2475909],ref:'https://commons.wikimedia.org/wiki/File:Grabstelle_Abbas_Maroufi-1.jpeg'},
+ 'Fereydoun Farrokhzad':{pin:[50.753247,7.069825],ref:'https://commons.wikimedia.org/wiki/Category:Grave_of_Fereydoun_Farrokhzad'},
+ 'Sadegh Sharafkandi':{pin:[48.860789,2.395579],note:div42,ref:commonsGrave('Sharafkandi',42)},
+ 'Homayoun Ardalan':{pin:[48.860776,2.395588],note:div42,ref:commonsGrave('Ardalan',42)},
+ 'Fattah Abdoli':{pin:[48.860802,2.395573],note:div42,ref:commonsGrave('Abdoli',42)},
+ 'Shapour Bakhtiar':{pin:[48.8393304,2.330491],note:'Division 8|قطعهٔ ۸',ref:'https://parisrevolutionnaire.org/tombe-de-chapour-bakhtiar/'},
+ 'Soroush Katibeh':{pin:[48.8393304,2.330491],kind:'adjacent',note:'Division 8, beside Shapour Bakhtiar|قطعهٔ ۸، کنار شاپور بختیار',ref:'https://commons.wikimedia.org/wiki/File:Tombe_Shapour_Bakhtiar,_Cimetière_du_Montparnasse.jpg'},
+ 'Abdul Rahman Ghassemlou':{pin:[48.8586011,2.3981009],note:div76,ref:commonsGrave('Ghassemlou',76)},
+ 'Abdullah Ghaderi Azar':{note:div76,ref:commonsGrave('Ghaderi',76)},
+ 'Sadeq Hedayat':{pin:[48.863134,2.395191],note:'Division 85|قطعهٔ ۸۵',ref:commonsGrave('Hedayat',85)},
+ 'Soraya Esfandiary-Bakhtiary':{pin:[48.1731551,11.5184931],note:'Plot 143-A-017|شمارهٔ مزار ۱۴۳-A-۰۱۷',ref:'https://stadtgeschichte-muenchen.de/friedhof/d_grab.php?id=1769'},
+ 'Gholamhossein Saedi':{pin:[48.863304,2.394733],note:'Division 85, avenue transversale n°2, row 1|قطعهٔ ۸۵، خیابان عرضی شمارهٔ ۲، ردیف ۱',ref:commonsGrave('Sā%27edi',85)},
+ 'Reza Daneshvar':{note:'Division 49, section 1, row 2|قطعهٔ ۴۹، بخش ۱، ردیف ۲',ref:commonsGrave('Daneshvar_Tehranzadeh',49)},
+ 'Ali Shariati':{pin:[33.4448337,36.3420278],ref:'https://commons.wikimedia.org/wiki/Category:Grave_of_Ali_Shariati'},
+ 'Nader Naderpour':{ref:'https://www.naderpour.com/gravesite/'},
+ 'Leila Pahlavi':{pin:[48.862715,2.284638],note:'Division 2, avenue principale, row 1|قطعهٔ ۲، خیابان اصلی، ردیف ۱',ref:commonsGrave('Pahlavi',2,'Passy')},
+ 'Vahid Behbahani':{note:'Eastern portico of the Imam Husayn Shrine|رواق شرقی حرم امام حسین',ref:'https://eheyat.com/نقشه-کربلا-به-همراه-معرفی-شهر-كربلا/'},
+ 'Mohammad Reza Pahlavi':{pin:[30.0329221,31.2565987],note:'Royal burial chamber inside the mosque|اتاق مقبره در داخل مسجد'},
+ 'Hayedeh':{pin:[34.058398,-118.4409475],kind:'reported',note:'Two Maps listings disagree. This one names Hayedeh (1942–1990). The other uses the cemetery pin.|دو نشان گوگل مپس متفاوت‌اند. این نشان نام و سال‌های زندگی هایده را دارد. نشان دیگر با نشان عمومی گورستان یکی است.'},
+ 'Ardeshir Mohassess':{note:'Section 72, lot 45182, grave code PREM|قطعهٔ ۷۲، محل دفن شمارهٔ ۴۵۱۸۲، کد مزار PREM',ref:'https://www.green-wood.com/burial_search'},
+ 'Bahá’u’lláh':{pin:[32.94333,35.09222],kind:'shrine',ref:'https://en.wikipedia.org/wiki/Shrine_of_Bah%C3%A1%CA%BCu%27ll%C3%A1h'},
+ 'Aga Khan I':{pin:[18.97338,72.83938],kind:'tomb',ref:'https://en.wikipedia.org/wiki/Aga_Khan%27s_Maqbara'},
+
+}
