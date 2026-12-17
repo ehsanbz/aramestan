@@ -1,5 +1,7 @@
 // City centres [longitude, latitude], bilingual city and present-day country.
 const cities = {
+ berlin:[13.405,52.52,"Berlin|برلین","Germany|آلمان"],
+ bonn:[7.1,50.74,"Bonn|بن","Germany|آلمان"],
  paris:[2.35,48.86,"Paris|پاریس","France|فرانسه"],
  la:[-118.24,34.05,"Los Angeles|لس‌آنجلس","United States|آمریکا"],
  sf:[-122.46,37.68,"Colma|کولما","United States|آمریکا"],
@@ -15,7 +17,30 @@ const cities = {
 }
 const fields=["Literature|ادبیات","Arts|هنر","Public life|زندگی عمومی","Religion|دین"]
 // Name, death year, field, role, burial city, died in, site, sources
+const diplomats="Şehitlik Cemetery, Neukölln|گورستان دیپلمات‌ها، نوی‌کلن"
+const friedrich="Zentralfriedhof Friedrichsfelde|گورستان مرکزی فریدریش‌فلده"
+const euro="https://parsi.euronews.com/2019/04/27/history-of-iran-at-the-heart-of-the-cemetery-in-berlin"
+const memorial="https://www.iranrights.org/memorial/story/"
+const pere="Père Lachaise Cemetery|گورستان پرلاشز"
+const mont="Montparnasse Cemetery|گورستان مونپارناس"
+const viennaReport="https://www.institutkurde.org/publications/bulletins/pdf/speciaux/nsp_ghassemlou.pdf#page=122"
 const people=[
+ ["Bozorg Alavi|بزرگ علوی",1997,0,"Novelist, translator and author of Her Eyes|داستان‌نویس، مترجم و نویسندهٔ چشم‌هایش","berlin","Berlin|برلین","Friedhof Columbiadamm|گورستان کلمبیادام","alavi-bozorg","https://edoc.hu-berlin.de/server/api/core/bitstreams/1026ba5e-fc6d-41ea-a1d3-1431a559b151/content#page=6"],
+ ["Abbas Maroufi|عباس معروفی",2022,0,"Publisher and author of Symphony of the Dead|ناشر و نویسندهٔ سمفونی مردگان","berlin","Berlin|برلین","Waldfriedhof Heerstraße|گورستان جنگلی هیرشتراسه","https://kayhan.london/1401/07/05/300206/","https://de.wikipedia.org/wiki/Abbas_Maroufi"],
+ ["Fereydoun Farrokhzad|فریدون فرخزاد",1992,1,"Singer, poet and television presenter|خواننده، شاعر و مجری تلویزیون","bonn","Bonn|بن","Nordfriedhof|گورستان شمالی بن","https://www.iranrights.org/library/document/4100","https://ir.voanews.com/a/a-31-2007-09-12-voa24-62485307/603164.html","https://commons.wikimedia.org/wiki/File:Fereydoun_Farokhzads_Grab.jpg"],
+ ["Mirza Fazl Ali Agha Mojtahed Tabrizi|میرزا فضل‌علی آقا مجتهد تبریزی",1921,2,"Scholar and representative of Tabriz in Iran’s first parliament|پژوهشگر و نمایندهٔ تبریز در نخستین مجلس شورای ملی","berlin","Berlin|برلین",diplomats,euro],
+ ["Abbas Mirza Farmanfarmaian|عباس میرزا فرمانفرماییان",1935,2,"Salar Lashkar, justice minister and MP for Maragheh|سالار لشکر، وزیر عدلیه و نمایندهٔ مراغه","berlin","Berlin|برلین",diplomats,euro],
+ ["Mirza Ali Mohammad Mahlooji|میرزا علی‌محمد محلوجی",1934,2,"Merchant and MP for Natanz and Kashan|بازرگان و نمایندهٔ نطنز و کاشان در مجلس نهم","berlin","Berlin|برلین",diplomats,euro],
+ ["Nouri Dehkordi|نوری دهکردی",1992,2,"Nourallah Mohammadpour Dehkordi, interpreter killed in the Mykonos attack|نورالله محمدپور دهکردی، مترجم و از قربانیان ترور میکونوس","berlin","Berlin|برلین",friedrich,memorial+"-9540/nurollah-nuri-mohammad-pur-dehkordi","https://www.gedenktafeln-in-berlin.de/gedenktafeln/detail/mord-an-kurdischen-politikern/1356"],
+ ["Ali Khavari|علی خاوری",2021,2,"First secretary of the Tudeh Party of Iran|دبیر اول حزب تودهٔ ایران","berlin","Berlin|برلین",friedrich,"https://www.sozialistenfriedhof.de/index.php?id=100","https://www.iran-archive.com/sites/default/files/2023-09/ketabe-bozorgdashte-ali-khavari-1400-zemestan.pdf#page=26"],
+ ["Sadegh Sharafkandi|صادق شرفکندی",1992,2,"Secretary general of the Democratic Party of Iranian Kurdistan|دبیرکل حزب دموکرات کردستان ایران","paris","Berlin|برلین",pere,memorial+"-9542/mohammad-sadeq-said-sharafkandi"],
+ ["Homayoun Ardalan|همایون اردلان",1992,2,"German representative of the Democratic Party of Iranian Kurdistan|نمایندهٔ حزب دموکرات کردستان ایران در آلمان","paris","Berlin|برلین",pere,memorial+"-9541/homayun-ardalan"],
+ ["Fattah Abdoli|فتاح عبدلی",1992,2,"European representative of the Democratic Party of Iranian Kurdistan|نمایندهٔ حزب دموکرات کردستان ایران در اروپا","paris","Berlin|برلین",pere,memorial+"-9088/fattah-abdoli",memorial+"-9541/homayun-ardalan"],
+ ["Shapour Bakhtiar|شاپور بختیار",1991,2,"Last prime minister of Iran under the monarchy|آخرین نخست‌وزیر ایران در دوران پادشاهی","paris","Suresnes, France|سورن، فرانسه",mont,memorial+"-8733/shapur-bakhtiar"],
+ ["Soroush Katibeh|سروش کتیبه",1991,2,"Secretary to Shapour Bakhtiar|منشی شاپور بختیار","paris","Suresnes, France|سورن، فرانسه",mont,memorial+"28401/sorush-katibeh"],
+ ["Abdorrahman Boroumand|عبدالرحمن برومند",1991,2,"Executive committee chair of the National Movement of Iranian Resistance|رئیس هیئت اجرایی نهضت مقاومت ملی ایران","paris","Paris|پاریس",mont,memorial+"-3822/abdorrahman-borumand-boroumand"],
+ ["Abdul Rahman Ghassemlou|عبدالرحمن قاسملو",1989,2,"Secretary general of the Democratic Party of Iranian Kurdistan|دبیرکل حزب دموکرات کردستان ایران","paris","Vienna|وین",pere,viennaReport],
+ ["Abdullah Ghaderi Azar|عبدالله قادری آذر",1989,2,"European representative of the Democratic Party of Iranian Kurdistan|نمایندهٔ حزب دموکرات کردستان ایران در اروپا","paris","Vienna|وین",pere,viennaReport],
  ["Sadeq Hedayat|صادق هدایت",1951,0,"Novelist and author of The Blind Owl|نویسندهٔ رمان بوف کور","paris","Paris|پاریس","Père Lachaise Cemetery|گورستان پرلاشز","hedayat-sadeq-i"],
  ["Hayedeh|هایده",1990,1,"Singer of Persian classical and popular music|خوانندهٔ موسیقی سنتی و پاپ ایران","la","San Jose, California|سن‌خوزه، کالیفرنیا","Westwood Village Memorial Park|گورستان وست‌وود","hayeda"],
  ["Mohammad Reza Pahlavi|محمدرضا پهلوی",1980,2,"Last shah of Iran|آخرین شاه ایران","cairo","Cairo|قاهره","","chronology-of-iranian-history-part-4"],

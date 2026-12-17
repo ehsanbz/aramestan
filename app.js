@@ -2,11 +2,37 @@ const $=id=>document.getElementById(id), svg=d3.select('#map')
 let fa=navigator.language.startsWith('fa'), active=-1, subset=null, results=[], w,h,projection
 const t=s=>s.split('|')[+fa]||s.split('|')[0], num=n=>n.toLocaleString(fa?'fa':'en',{useGrouping:false})
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u200c’' .-]/g,'').replace(/ي/g,'ی').replace(/ك/g,'ک')
+let cityKey=new URLSearchParams(location.search).get('city')||''
+if(!Object.hasOwn(cities,cityKey))cityKey=''
+function cityOptions(){
+ const el=$('city')
+ const label=t('All burial cities|همهٔ شهرهای محل دفن')
+ el.replaceChildren(new Option(label,''))
+ el.setAttribute('aria-label',label)
+ const keys=Object.keys(cities).sort((a,b)=>t(cities[a][2]).localeCompare(t(cities[b][2]),fa?'fa':'en'))
+ for(const key of keys){
+  const count=people.filter(p=>p[4]===key).length
+  el.add(new Option(t(cities[key][2])+' · '+t(cities[key][3])+' ('+num(count)+')',key))
+ }
+ el.value=cityKey
+}
+function changeCity(key){
+ cityKey=key
+ $('city').value=key
+ const url=new URL(location.href)
+ if(key)url.searchParams.set('city',key)
+ else url.searchParams.delete('city')
+ if(location.protocol!=='file:')history.replaceState(null,'',url)
+ reset()
+ if(key)focusCity([key],4)
+}
+$('city').onchange=()=>changeCity($('city').value)
 function language(){
+ cityOptions()
  document.documentElement.lang=fa?'fa':'en'
  document.documentElement.dir=fa?'rtl':'ltr'
  for(const [id,s] of Object.entries({brand:'Aramestan|آرامستان',about:'About|درباره',lang:'فارسی|English',range:'Memorial atlas  /  1726–2026|اطلس یادبود  /  ۱۷۲۶ تا ۲۰۲۶ میلادی',title:'Far from Iran|دور از ایران',description:'Explore the resting places of notable Iranians who died and were buried abroad.|آرامگاه ایرانیان سرشناسی را بیابید که بیرون از ایران درگذشتند و به خاک سپرده شدند.',clear:'Reset|بازنشانی'})) $(id).textContent=t(s)
- $('q').placeholder=t('Search names, places or roles|جست‌وجوی نام، مکان یا حرفه')
+ $('q').placeholder=t('Search names, deaths or burials|جست‌وجوی نام، محل درگذشت یا دفن')
  $('q').setAttribute('aria-label',$('q').placeholder)
  for(const [id,items] of [['field',['All fields|همهٔ حوزه‌ها',...fields]],['period',['All centuries|همهٔ سده‌ها','18th century|سدهٔ ۱۸','19th century|سدهٔ ۱۹','20th century|سدهٔ ۲۰','21st century|سدهٔ ۲۱']]]){
  const el=$(id),old=el.selectedIndex
@@ -27,10 +53,10 @@ function sources(links){
 }
 function render(){
  const f=$('field').selectedIndex,c=$('period').selectedIndex,query=norm($('q').value)
- results=people.filter(p=>(!f||p[2]===f-1)&&(!c||Math.ceil(p[1]/100)===17+c)&&norm([...p.slice(0,7),fields[p[2]],...cities[p[4]]].join(' ')).includes(query))
+ results=people.filter(p=>(!cityKey||cityKey===p[4])&&(!f||p[2]===f-1)&&(!c||Math.ceil(p[1]/100)===17+c)&&norm([p[0],p[1],p[3],p[5],p[6],fields[p[2]],...cities[p[4]].slice(2)].join(' ')).includes(query))
  const rows=results.filter(p=>!subset||subset.includes(p[4]))
  $('count').textContent=num(rows.length)+t(rows.length===1?' person · | نفر · ':' people · | نفر · ')+num(new Set(rows.map(p=>p[4])).size)+t(new Set(rows.map(p=>p[4])).size===1?' city| شهر':' cities| شهر')
- $('clear').hidden=!(subset||query||f||c||active>=0)
+ $('clear').hidden=!(cityKey||subset||query||f||c||active>=0)
  $('list').innerHTML=rows.map(p=>{
  const [name,year,,role,key,death,site,...links]=p,city=cities[key],i=people.indexOf(p),open=i===active
  return '<article class="'+(open?'open':'')+'"><button data-i="'+i+'" aria-expanded="'+open+'"><div class="row"><div class="name">'+t(name)+'</div><em>'+(open?'−':'+')+'</em></div><span>'+t(city[2])+', '+t(city[3])+' · '+(year===1791?'≈ ':'')+num(year)+'</span></button>'+(open?'<strong>'+name.split('|')[+!fa]+'</strong><p>'+t(role)+'<br>'+t('Died in |درگذشت در ')+t(death)+'<br>'+t('Buried in |محل دفن در ')+t(city[2])+(site?' · '+t(site):'')+'</p><p>'+sources(links)+'</p>':'')+'</article>'
@@ -98,11 +124,10 @@ $('list').onclick=e=>{
 }
 function reset(){active=-1;subset=null;render();$('list').scrollTop=0;svg.call(zoom.transform,d3.zoomIdentity)}
 $('q').oninput=$('field').onchange=$('period').onchange=reset
-$('clear').onclick=()=>{$('q').value='';$('period').selectedIndex=$('field').selectedIndex=0;reset()}
+$('clear').onclick=()=>{$('q').value='';$('period').selectedIndex=$('field').selectedIndex=0;changeCity('')}
 $('home').onclick=reset
 $('plus').onclick=()=>svg.call(zoom.scaleBy,1.7)
 $('minus').onclick=()=>svg.call(zoom.scaleBy,1/1.7)
 $('lang').onclick=()=>{fa=!fa;language()}
 $('about').onclick=()=>document.querySelector('dialog').showModal()
-language();draw();window.onresize=draw
-
+language();draw();if(cityKey)focusCity([cityKey],4);window.onresize=draw
